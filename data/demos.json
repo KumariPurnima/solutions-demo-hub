@@ -1,22 +1,5 @@
 [
   {
-    "owner": "Jeff Fan",
-    "name": "Why inference routing matters for agentic workloads",
-    "stage": "Intermediate \u2014 Exploring Advanced Features",
-    "use_case": "Scenario 1 comes from building side projects on SI \u2014 every so often a model isn't reachable(ex: gemma incident), and I end up writing failover by hand. \nScenario 2 came out of today's sales kickoff: if we're telling customers to eval and adopt newer models,\n the obvious next question is how they cut over without interrupting live traffic.",
-    "industry": "AI / ML Startups",
-    "products": "Serverless Inference, Inference Router",
-    "pain_value": "Pain points:\n\nModels go down in production, engineers manually write failover logic\nSwitching to newer models risks breaking live traffic\n\nValue prop:\n\nAutomatic failover with a one-line config change \u2014 no code rewrite\nLive model switching in ~2s \u2014 zero deploys, zero downtime, zero client changes\nFully auditable via server-side headers, not black-box magic",
-    "brief": "Scenario 1- Failover: A 3-step agent (retrieve \u2192 summarize \u2192 extract) serves the same request in two lanes while the primary endpoint starts failing. Identical agent code \u2014 the only difference is one tuple in config: `(PRIMARY,)` vs `(PRIMARY, ALT)`. The single-endpoint lane burns its retries and dies. The routed lane fails over and finishes.\n\nEach lane shows what the user sees (a chat \u2014 the routed user never learns a failover happened) next to what ops sees (the decision log, full of 429s and routing decisions), with a to-scale request timeline below. Faults come from a local proxy: deterministic, same outcome every run, and says nothing about any provider's real limits.\n\nScenario 2 - Adoption: This one drives the real Inference Router. Two lanes serve the same request stream: one model hard-coded, one calling `router:agent-demo-router`. Mid-stream we reorder the router's ranking via PUT /v2/gen-ai/models/routers/{id}(observed propagation ~2s) and every later response is served by the new model. Zero client changes, zero deploys, zero failed requests.\n\nThe proof is in the responses: the model field is written server-side, and every response carries x-model-router-selected-route showing the router \u2014 not the client \u2014 picked it.",
-    "demo_link": "https://agent-resilience-demo-q7rzp.ondigitalocean.app",
-    "github": "https://github.com/iambigmomma/agent-resilience-demo",
-    "recording": "",
-    "status": "Live",
-    "date": "16th July 2026",
-    "feedback": "",
-    "notes": ""
-  },
-  {
     "owner": "Steve Cole",
     "name": "Spot (GPU) on DOKS",
     "stage": "Intermediate \u2014 Exploring Advanced Features",
